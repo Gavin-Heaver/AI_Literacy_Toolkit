@@ -21,6 +21,51 @@ title: AI Literacy Toolkit
     <label><input type="radio" name="q1" value="a"> test1 </label>
     <label><input type="radio" name="q1" value="b"> test2 </label>
   </div>
+    <div class="question">
+    <p>2. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>3. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>4. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>5. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>6. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>7. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>8. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>9. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+    <div class="question">
+    <p>10. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
   <button type="button" onclick="gradeQuiz()">Submit</button>
 </form>
 
@@ -28,8 +73,32 @@ title: AI Literacy Toolkit
 
 <script>
   function gradeQuiz() {
-    const selected = document.querySelector('input[name="q1"]:checked');
-    const score = (selected && selected.value === "a") ? 1 : 0;
-    document.getElementById("result").textContent = `Score: ${score}/1`;
+      const answers = {
+        q1: "a",
+        q2: "b", 
+        q3: "a",
+        q4: "b", 
+        q5: "a",
+        q6: "b", 
+        q7: "a",
+        q8: "b", 
+        q9: "a",
+        q10: "b"
+      };
+
+      let score = 0;
+      const total = Object.keys(answers).length;
+      const form = document.getElementById("quizForm");
+
+      // Check each question
+      for (let key in answers) {
+        const selected = form.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === answers[key]) {
+          score++;
+        }
+      }
+
+      // Display the result
+      document.getElementById("result").textContent = `You scored ${score} out of ${total}!`;
   }
 </script>
