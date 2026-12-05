@@ -7,3 +7,29 @@ title: AI Literacy Toolkit
 <!DOCTYPE html>
 <h1> Quiz </h1>
 <h3>This is a 10 question quiz to put your knowledge of AI literacy to the test.</h3>
+
+<meta charset="UTF-8">
+
+<style>
+  .question { margin-bottom: 15px; }
+  label { display: block; }
+</style>
+
+<form id="quizForm">
+  <div class="question">
+    <p>1. Test </p>
+    <label><input type="radio" name="q1" value="a"> test1 </label>
+    <label><input type="radio" name="q1" value="b"> test2 </label>
+  </div>
+  <button type="button" onclick="gradeQuiz()">Submit</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+  function gradeQuiz() {
+    const selected = document.querySelector('input[name="q1"]:checked');
+    const score = (selected && selected.value === "a") ? 1 : 0;
+    document.getElementById("result").textContent = `Score: ${score}/1`;
+  }
+</script>
